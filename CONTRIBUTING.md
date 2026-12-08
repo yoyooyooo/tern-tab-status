@@ -19,7 +19,7 @@ npm run check
 - `tests/behavior.luau` exercises the host/window contracts using a small Tern API fixture.
 - `scripts/check.mjs` compiles the runtime files, executes the behavior suite, and checks the manifest and local documentation links.
 - `scripts/verify-native.mjs` runs isolated native Tern acceptance with real OMP and pi processes and retains evidence.
-- `.cursor/skills/verify-tern-tab-status/` maps launch, status/attention, and color-control features to their native verification paths.
+- `.agents/skills/verify-tern-tab-status/` maps launch, status/attention, and color-control features to their native verification paths.
 
 Use `tern.pane.list()` in the host to preserve full native pane identity. Window `session:pane(full-string)` resolves pane metadata and the SDK event ID; retain the full string for CSS `data-pane` matching and the SDK ID for focus/completion read markers. Do not guess bit masks. Recognize direct `omp`/`pi` executable basenames; shell-hosted OMP identification uses a bounded `omp.session` surface query (one node, depth one, 128 characters). Normalize `tern.json.null` before testing optional fields. Production must not call `agents:list()`, acknowledge native alerts, read conversation text, or install agent hooks.
 
@@ -39,7 +39,7 @@ The former daily failure was captured at synchronous `cx.agents:list()`; that pr
 
 ## Live acceptance in Tern
 
-The automated suite uses a fixture and cannot prove host compatibility. Use the [verification skill](./.cursor/skills/verify-tern-tab-status/SKILL.md) and [feature map](./.cursor/skills/verify-tern-tab-status/features/README.md) for repeatable native acceptance:
+The automated suite uses a fixture and cannot prove host compatibility. Use the [verification skill](./.agents/skills/verify-tern-tab-status/SKILL.md) and [feature map](./.agents/skills/verify-tern-tab-status/features/README.md) for repeatable native acceptance:
 
 ```sh
 node scripts/verify-native.mjs --doctor

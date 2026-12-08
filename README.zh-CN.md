@@ -174,7 +174,7 @@ node scripts/verify-native.mjs
 
 sweep 场景在真实 OMP 运行期间，通过命令面板执行 Disable/Enable Sweep Effects，覆盖横向、纵向标签栏、重载及 Pause/Resume。它保留原生动画路径和截图，并检查运行圆点始终为蓝色。
 
-doctor 仅检查前置条件，不打开 Tern；launch 场景执行两个命令面板启动器；完整验证使用隔离的原生窗口、daemon 及离线模型 provider，运行真实 OMP、pi 进程。状态断言从截图像素读取 `statusColor`，原生 `tab.color` 独立验证手动颜色。PNG 解码使用 Node 内置 zlib，不增加依赖。确认框 fixture 明示为自动验收、无需用户操作；runner 给原生等待五秒观察期，不支持的路径仍算失败，并发送 Escape 关闭弹框。每次运行都在输出目录保留 `summary.json`、快照、截图及进程清理证据。[验证技能](./.cursor/skills/verify-tern-tab-status/SKILL.md)和[功能地图](./.cursor/skills/verify-tern-tab-status/features/README.md)记录前置条件、操作路径、预期结果与证据要求。
+doctor 仅检查前置条件，不打开 Tern；launch 场景执行两个命令面板启动器；完整验证使用隔离的原生窗口、daemon 及离线模型 provider，运行真实 OMP、pi 进程。状态断言从截图像素读取 `statusColor`，原生 `tab.color` 独立验证手动颜色。PNG 解码使用 Node 内置 zlib，不增加依赖。确认框 fixture 明示为自动验收、无需用户操作；runner 给原生等待五秒观察期，不支持的路径仍算失败，并发送 Escape 关闭弹框。每次运行都在输出目录保留 `summary.json`、快照、截图及进程清理证据。[验证技能](./.agents/skills/verify-tern-tab-status/SKILL.md)和[功能地图](./.agents/skills/verify-tern-tab-status/features/README.md)记录前置条件、操作路径、预期结果与证据要求。
 
 架构与手工验收步骤见 [CONTRIBUTING.md](./CONTRIBUTING.md)，变更见 [CHANGELOG.md](./CHANGELOG.md)，验证范围见[开源就绪记录](./docs/readiness.md)。npm manifest 仅供开发，插件通过 Tern 安装。
 
